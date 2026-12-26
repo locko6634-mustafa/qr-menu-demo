@@ -1,0 +1,20 @@
+{
+  "demolar": {
+    "kumru-kahve": {
+      "ad": "Kumru Kahve",
+      "sektor": "kafe",
+      "kurulus": "2026-11-29",
+      "bitis": "2099-12-31",
+      "adres": "https://menu.mustafaayverdi.com/kumru-kahve/",
+      "durum": "vitrin"
+    },
+    "sofra-ocakbasi": {
+      "ad": "Sofra Ocakbaşı",
+      "sektor": "yemek",
+      "kurulus": "2026-11-29",
+      "bitis": "2099-12-31",
+      "adres": "https://menu.mustafaayverdi.com/sofra-ocakbasi/",
+      "durum": "vitrin"
+    }
+  }
+}

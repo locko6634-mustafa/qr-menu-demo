@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>QR Menü — Aktif Menüler</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0f1115;
+    --surface: #171a21;
+    --surface-hover: #1e222b;
+    --border: #262b36;
+    --text: #f3f4f6;
+    --muted: #9ca3af;
+    --accent: #3b82f6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.45;
+    padding: 20px 16px 40px;
+  }
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .count {
+    font-size: 0.85rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .toolbar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  input[type="search"] {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.95rem;
+    outline: none;
+  }
+  input[type="search"]:focus {
+    border-color: var(--accent);
+  }
+  button.refresh {
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  button.refresh:hover {
+    background: var(--surface-hover);
+  }
+  .list {
+    display: grid;
+    gap: 10px;
+  }
+  .card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--card-accent, var(--accent));
+    background: var(--surface);
+    color: inherit;
+    text-decoration: none;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+  .card:hover {
+    background: var(--surface-hover);
+  }
+  .card:active {
+    transform: scale(0.99);
+  }
+  .card-main {
+    min-width: 0;
+  }
+  .card-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .card-meta {
+    margin-top: 3px;
+    font-size: 0.82rem;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+  .slug {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #cbd5e1;
+  }
+  .badge {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #232834;
+    color: #d1d5db;
+    font-size: 0.75rem;
+  }
+  .arrow {
+    color: var(--muted);
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .state {
+    padding: 28px 16px;
+    text-align: center;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    font-size: 0.92rem;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Aktif Menüler</h1>
+    <span class="count" id="count">Yükleniyor…</span>
+  </header>
+  <div class="toolbar">
+    <input type="search" id="search" placeholder="İşletme veya adres ara…" autocomplete="off">
+    <button type="button" class="refresh" id="refreshBtn" title="Listeyi yenile">Yenile</button>
+  </div>
+  <div class="list" id="list">
+    <div class="state">Menüler yükleniyor…</div>
+  </div>
+</div>
+<script>
+(function () {
+  const listEl = document.getElementById('list');
+  const countEl = document.getElementById('count');
+  const searchEl = document.getElementById('search');
+  const refreshBtn = document.getElementById('refreshBtn');
+  let items = [];
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function render(filterText) {
+    const q = (filterText || '').trim().toLocaleLowerCase('tr');
+    const filtered = items.filter(function (item) {
+      if (!q) return true;
+      return item.ad.toLocaleLowerCase('tr').includes(q) ||
+             item.slug.toLocaleLowerCase('tr').includes(q) ||
+             (item.duzen || '').toLocaleLowerCase('tr').includes(q);
+    });
+
+    if (items.length === 0) {
+      countEl.textContent = '0 menü';
+      listEl.innerHTML = '<div class="state">Henüz yayında menü yok.</div>';
+      return;
+    }
+
+    countEl.textContent = filtered.length === items.length
+      ? items.length + ' menü'
+      : filtered.length + ' / ' + items.length + ' menü';
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = '<div class="state">Eşleşen menü bulunamadı.</div>';
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(function (item) {
+      const accent = item.vurgu ? ' style="--card-accent:' + esc(item.vurgu) + '"' : '';
+      const duzenBadge = item.duzen ? '<span class="badge">' + esc(item.duzen) + '</span>' : '';
+      const demoBadge = item.demo === true ? '<span class="badge">demo</span>' : '';
+      const tarih = item.guncelleme ? '<span>' + esc(item.guncelleme) + '</span>' : '';
+      return '<a class="card" href="/' + encodeURIComponent(item.slug) + '/"' + accent + '>' +
+        '<div class="card-main">' +
+          '<div class="card-title">' + esc(item.ad) + '</div>' +
+          '<div class="card-meta">' +
+            '<span class="slug">/' + esc(item.slug) + '/</span>' +
+            duzenBadge + demoBadge + tarih +
+          '</div>' +
+        '</div>' +
+        '<span class="arrow">→</span>' +
+      '</a>';
+    }).join('');
+  }
+
+  async function load() {
+    countEl.textContent = 'Yükleniyor…';
+    try {
+      const res = await fetch('/_veri/', { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const entries = await res.json();
+      const jsonFiles = entries
+        .filter(function (e) { return e.type === 'file' && e.name.endsWith('.json'); })
+        .map(function (e) { return e.name; });
+
+      const loaded = await Promise.all(jsonFiles.map(async function (file) {
+        const slug = file.slice(0, -5);
+        try {
+          const r = await fetch('/_veri/' + encodeURIComponent(file), { cache: 'no-store' });
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          const data = await r.json();
+          return {
+            slug: slug,
+            ad: data.ad || slug,
+            duzen: data.duzen || '',
+            demo: data.demo,
+            guncelleme: data.guncelleme || '',
+            vurgu: data.tema && data.tema.vurgu ? data.tema.vurgu : ''
+          };
+        } catch (_) {
+          return { slug: slug, ad: slug, duzen: '', demo: undefined, guncelleme: '', vurgu: '' };
+        }
+      }));
+
+      loaded.sort(function (a, b) {
+        return a.ad.localeCompare(b.ad, 'tr');
+      });
+      items = loaded;
+      render(searchEl.value);
+    } catch (err) {
+      countEl.textContent = 'Hata';
+      listEl.innerHTML = '<div class="state">Menü listesi alınamadı (' + esc(err.message) + ').</div>';
+    }
+  }
+
+  searchEl.addEventListener('input', function () { render(searchEl.value); });
+  refreshBtn.addEventListener('click', load);
+  load();
+})();
+</script>
+</body>
+</html>
