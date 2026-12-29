@@ -1,15 +1,37 @@
 # QR Menu
 
-A fast, mobile-first QR menu for cafes and restaurants. One JSON file per business is all it takes: the same HTML, CSS and JavaScript render every menu, with its own colours, typefaces and layout. No build step, no framework, no backend.
+A mobile-first QR menu for cafes and restaurants, and a look at **Burada Menü**, the product that grew out of it: a business signs up, adds its own menu, sees it on a phone as it types and prints a QR code that keeps working when the menu changes.
 
-![Three phone screens: a cafe menu in Turkish, the same menu in English and a restaurant menu](docs/screenshots/overview.jpg)
+![Landing page: the business name typed on the left appears on the phone menu on the right](docs/screenshots/landing.jpg)
 
-**Live demos** (both businesses are fictional):
+> Every business, address and price in this repository is made up.
 
-- Cafe layout: [menu.mustafaayverdi.com/kumru-kahve](https://menu.mustafaayverdi.com/kumru-kahve/)
-- Restaurant layout: [menu.mustafaayverdi.com/sofra-ocakbasi](https://menu.mustafaayverdi.com/sofra-ocakbasi/)
+## What is in this repository
 
-*Menus are bilingual (Turkish / English). Code comments, field names and tool output are in Turkish.*
+| | Where | Status |
+| --- | --- | --- |
+| **Demo menus** | here, in [`site/`](site/) | runs without a backend, one JSON file per business |
+| **Burada Menü** | private repository, screenshots below | runs locally, not open to the public yet |
+
+## The product
+
+**Add the menu.** Paste a price list or add products one by one. Photos, sizes, "sold out" and English names live in the same place, and the phone preview follows every change.
+
+![Menu editor with categories and prices on the left and a live phone preview on the right](docs/screenshots/editor.jpg)
+
+**Print the code once.** The code points to a permanent short address, so prices, the menu address and even the business name can change without reprinting. The print page lays out one, four or eight table cards on A4.
+
+![Print page with four table cards on one A4 sheet](docs/screenshots/print.jpg)
+
+## The demo menus
+
+![Three phone screens: a cafe, a restaurant and a bakery cafe](docs/screenshots/overview.jpg)
+
+- **Kumru Kahve**, cafe layout with large photo cards: [open it live](https://menu.mustafaayverdi.com/kumru-kahve/)
+- **Sofra Ocakbaşı**, restaurant layout with dotted price leaders: [open it live](https://menu.mustafaayverdi.com/sofra-ocakbasi/)
+- **Mavi Fincan**, cafe layout with product sizes: [run it locally](#run-it-locally)
+
+*Menus are bilingual (Turkish / English). Code comments, field names and tool output are in Turkish. The rest of this page describes the demo menus.*
 
 ## Features
 
@@ -17,7 +39,7 @@ A fast, mobile-first QR menu for cafes and restaurants. One JSON file per busine
 - **Two layouts.** `kafe` shows full-width photo cards; `restoran` is a classic list with dotted price leaders.
 - **Per-business theme.** Colours, Google Fonts, heading weight and corner radius come from the JSON.
 - **Turkish / English switch** for names, descriptions and interface text.
-- **Useful at the table:** sticky category tabs, copy the Wi-Fi password, leave a Google review, open Instagram, WhatsApp or the map.
+- **Useful at the table:** sticky category tabs, copy the Wi-Fi password, leave a Google review, open Instagram, WhatsApp or the map (when the business fills them in).
 - **Product options** such as single / double or small / large, each with its own price.
 - **Validated data.** A dependency-free Python check catches missing prices, bad colours, unknown images and out-of-date pages, and runs on every push.
 - **QR code generator** for print-ready PNG files.
@@ -41,7 +63,7 @@ flowchart LR
   "slogan": { "tr": "Köşedeki küçük kahveci.", "en": "A small corner coffee shop." },
   "duzen": "kafe",
   "tema": { "zemin": "#e9eedf", "yazi": "#1f2b1c", "vurgu": "#2e4a2a" },
-  "bilgi": { "wifi": { "ag": "Guest", "sifre": "..." }, "instagram": "kumrukahve" },
+  "bilgi": { "wifi": { "ag": "Guest", "sifre": "..." }, "adres": { "tr": "Örnek Sokak 1", "en": "1 Sample Street" } },
   "kategoriler": [
     {
       "id": "sicak",
@@ -73,7 +95,7 @@ Complete starting points are in [`sablonlar/`](sablonlar/).
 ```bash
 cd site
 python -m http.server 8000
-# http://localhost:8000/kumru-kahve/
+# http://localhost:8000/
 ```
 
 ## Add a menu
@@ -89,7 +111,7 @@ When you change the shared CSS or JavaScript, bump `?v=N` in `sablon.html` and i
 
 ```
 site/
-  _app/        shared shell: sablon.html, menu.css, menu.js
+  _app/        shared shell: sablon.html, menu.css, menu.js, vitrin.css
   _veri/       menu data, one JSON per business
   _gorsel/     134 product photos (WebP)
   <slug>/      one page per business

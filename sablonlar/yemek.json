@@ -32,14 +32,11 @@
       "ag": "SofraMisafir",
       "sifre": "ocakbasi98"
     },
-    "instagram": "sofraocakbasi",
     "whatsapp": "+90 555 000 00 01",
-    "googleYorum": "https://search.google.com/local/writereview?placeid=ORNEK",
     "adres": {
-      "tr": "Bağdat Cd. 210, Kadıköy",
-      "en": "Bağdat Ave. 210, Kadıköy"
-    },
-    "harita": "https://maps.google.com/?q=Ba%C4%9Fdat+Caddesi+Kad%C4%B1k%C3%B6y"
+      "tr": "Örnek Sokak 1",
+      "en": "1 Sample Street"
+    }
   },
   "kategoriler": [
     {

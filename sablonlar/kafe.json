@@ -32,14 +32,11 @@
       "ag": "KumruMisafir",
       "sifre": "kumru2026"
     },
-    "instagram": "kumrukahve",
     "whatsapp": "+90 555 000 00 00",
-    "googleYorum": "https://search.google.com/local/writereview?placeid=ORNEK",
     "adres": {
-      "tr": "Moda Cd. 12, Kadıköy",
-      "en": "Moda St. 12, Kadıköy"
-    },
-    "harita": "https://maps.google.com/?q=Moda+Caddesi+Kad%C4%B1k%C3%B6y"
+      "tr": "Örnek Sokak 1",
+      "en": "1 Sample Street"
+    }
   },
   "kategoriler": [
     {

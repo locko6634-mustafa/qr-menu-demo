@@ -1,0 +1,162 @@
+{
+  "ad": "Mavi Fincan",
+  "slogan": {
+    "tr": "Fırından çıkanlar ve demli çay.",
+    "en": "Fresh bakes and strong tea."
+  },
+  "demo": true,
+  "duzen": "kafe",
+  "guncelleme": "2026-12-29",
+  "tema": {
+    "zemin": "#f3f8fb",
+    "yuzey": "#ffffff",
+    "yazi": "#0d2743",
+    "soluk": "#48607a",
+    "vurgu": "#12508c",
+    "vurguYazi": "#ffffff",
+    "fontBaslik": "'Fraunces', Georgia, serif",
+    "fontGovde": "'Onest', system-ui, sans-serif",
+    "baslikAgirlik": 800,
+    "baslikIz": "-0.02em",
+    "yaricap": "18px",
+    "fontUrl": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Onest:wght@500;700&display=swap&subset=latin-ext"
+  },
+  "bilgi": {
+    "wifi": {
+      "ag": "FincanMisafir",
+      "sifre": "ornek2026"
+    },
+    "adres": {
+      "tr": "Örnek Sokak 5",
+      "en": "5 Sample Street"
+    }
+  },
+  "kategoriler": [
+    {
+      "id": "firin",
+      "ad": {
+        "tr": "Fırından",
+        "en": "From the oven"
+      },
+      "urunler": [
+        {
+          "ad": {
+            "tr": "Simit",
+            "en": "Simit"
+          },
+          "fiyat": 30,
+          "gorsel": "simit"
+        },
+        {
+          "ad": {
+            "tr": "Poğaça",
+            "en": "Pogaca"
+          },
+          "aciklama": {
+            "tr": "Peynirli ya da zeytinli.",
+            "en": "With cheese or olives."
+          },
+          "fiyat": 45,
+          "gorsel": "pogaca"
+        },
+        {
+          "ad": {
+            "tr": "Açma",
+            "en": "Acma"
+          },
+          "fiyat": 40,
+          "gorsel": "acma"
+        },
+        {
+          "ad": {
+            "tr": "Kruvasan",
+            "en": "Croissant"
+          },
+          "fiyat": 95,
+          "gorsel": "kruvasan"
+        }
+      ]
+    },
+    {
+      "id": "icecek",
+      "ad": {
+        "tr": "Sıcak içecekler",
+        "en": "Hot drinks"
+      },
+      "urunler": [
+        {
+          "ad": {
+            "tr": "Çay",
+            "en": "Tea"
+          },
+          "secenekler": [
+            {
+              "ad": {
+                "tr": "Bardak",
+                "en": "Glass"
+              },
+              "fiyat": 25
+            },
+            {
+              "ad": {
+                "tr": "Fincan",
+                "en": "Cup"
+              },
+              "fiyat": 40
+            }
+          ],
+          "gorsel": "cay"
+        },
+        {
+          "ad": {
+            "tr": "Türk kahvesi",
+            "en": "Turkish coffee"
+          },
+          "fiyat": 85,
+          "gorsel": "turk-kahvesi-cezve"
+        },
+        {
+          "ad": {
+            "tr": "Sıcak çikolata",
+            "en": "Hot chocolate"
+          },
+          "fiyat": 120,
+          "gorsel": "sicak-cikolata"
+        }
+      ]
+    },
+    {
+      "id": "tatli",
+      "ad": {
+        "tr": "Tatlılar",
+        "en": "Desserts"
+      },
+      "urunler": [
+        {
+          "ad": {
+            "tr": "Sütlaç",
+            "en": "Rice pudding"
+          },
+          "fiyat": 130,
+          "gorsel": "sutlac"
+        },
+        {
+          "ad": {
+            "tr": "Tiramisu",
+            "en": "Tiramisu"
+          },
+          "fiyat": 165,
+          "gorsel": "tiramisu"
+        },
+        {
+          "ad": {
+            "tr": "Profiterol",
+            "en": "Profiterole"
+          },
+          "fiyat": 150,
+          "gorsel": "profiterol"
+        }
+      ]
+    }
+  ]
+}

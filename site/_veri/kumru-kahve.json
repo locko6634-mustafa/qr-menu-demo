@@ -1,1 +1,184 @@
-{"ad":"Kumru Kahve","slogan":{"tr":"Moda'da, köşedeki küçük kahveci. Çekirdekler her hafta taze kavrulur.","en":"A small corner coffee shop in Moda. Beans roasted fresh every week."},"demo":true,"duzen":"kafe","guncelleme":"2026-11-29","tema":{"zemin":"#e9eedf","yuzey":"#f4f7ee","yazi":"#1f2b1c","soluk":"#4c5a47","vurgu":"#2e4a2a","vurguYazi":"#f1d36b","fontBaslik":"'Bricolage Grotesque', system-ui, sans-serif","fontGovde":"'Manrope', system-ui, sans-serif","baslikAgirlik":800,"baslikIz":"-0.045em","yaricap":"14px","fontUrl":"https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@500;700&display=swap&subset=latin-ext"},"bilgi":{"wifi":{"ag":"KumruMisafir","sifre":"kumru2026"},"instagram":"kumrukahve","whatsapp":"+90 555 000 00 00","googleYorum":"https://search.google.com/local/writereview?placeid=ORNEK","adres":{"tr":"Moda Cd. 12, Kadıköy","en":"Moda St. 12, Kadıköy"},"harita":"https://maps.google.com/?q=Moda+Caddesi+Kad%C4%B1k%C3%B6y"},"kategoriler":[{"id":"sicak","ad":{"tr":"Sıcak kahveler","en":"Hot coffee"},"urunler":[{"ad":{"tr":"Türk kahvesi","en":"Turkish coffee"},"aciklama":{"tr":"Lokum ve bir bardak suyla.","en":"Served with Turkish delight and water."},"fiyat":85,"gorsel":"turk-kahvesi-cezve"},{"ad":"Espresso","secenekler":[{"ad":{"tr":"Tek","en":"Single"},"fiyat":80},{"ad":{"tr":"Duble","en":"Double"},"fiyat":100}],"gorsel":"espresso"},{"ad":"Latte","aciklama":{"tr":"Yulaf ya da badem sütüyle de yapılır.","en":"Also available with oat or almond milk."},"secenekler":[{"ad":{"tr":"Küçük","en":"Small"},"fiyat":115},{"ad":{"tr":"Büyük","en":"Large"},"fiyat":135}],"gorsel":"latte"},{"ad":"Flat white","fiyat":125,"gorsel":"flat-white"},{"ad":{"tr":"Filtre kahve","en":"Filter coffee"},"aciklama":{"tr":"Haftanın çekirdeğini kasada sorun.","en":"Ask at the counter for this week's beans."},"fiyat":110,"gorsel":"filtre-kahve"}]},{"id":"soguk","ad":{"tr":"Soğuk içecekler","en":"Cold drinks"},"urunler":[{"ad":"Iced latte","fiyat":135,"gorsel":"iced-latte"},{"ad":"Cold brew","aciklama":{"tr":"18 saat demlenir.","en":"Steeped for 18 hours."},"fiyat":130,"gorsel":"cold-brew"},{"ad":{"tr":"Ev yapımı limonata","en":"Homemade lemonade"},"fiyat":95,"gorsel":"limonata"}]},{"id":"tatli","ad":{"tr":"Tatlılar","en":"Desserts"},"urunler":[{"ad":{"tr":"San Sebastian","en":"Basque cheesecake"},"fiyat":175,"gorsel":"san-sebastian"},{"ad":{"tr":"Havuçlu kek","en":"Carrot cake"},"aciklama":{"tr":"Tarçınlı krem peynirli.","en":"With cinnamon cream cheese frosting."},"fiyat":140,"gorsel":"havuclu-kek"},{"ad":"Cookie","fiyat":70,"gorsel":"cookie"}]}]}
+{
+  "ad": "Kumru Kahve",
+  "slogan": {
+    "tr": "Moda'da, köşedeki küçük kahveci. Çekirdekler her hafta taze kavrulur.",
+    "en": "A small corner coffee shop in Moda. Beans roasted fresh every week."
+  },
+  "demo": true,
+  "duzen": "kafe",
+  "guncelleme": "2026-11-29",
+  "tema": {
+    "zemin": "#e9eedf",
+    "yuzey": "#f4f7ee",
+    "yazi": "#1f2b1c",
+    "soluk": "#4c5a47",
+    "vurgu": "#2e4a2a",
+    "vurguYazi": "#f1d36b",
+    "fontBaslik": "'Bricolage Grotesque', system-ui, sans-serif",
+    "fontGovde": "'Manrope', system-ui, sans-serif",
+    "baslikAgirlik": 800,
+    "baslikIz": "-0.045em",
+    "yaricap": "14px",
+    "fontUrl": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@500;700&display=swap&subset=latin-ext"
+  },
+  "bilgi": {
+    "wifi": {
+      "ag": "KumruMisafir",
+      "sifre": "kumru2026"
+    },
+    "whatsapp": "+90 555 000 00 00",
+    "adres": {
+      "tr": "Örnek Sokak 1",
+      "en": "1 Sample Street"
+    }
+  },
+  "kategoriler": [
+    {
+      "id": "sicak",
+      "ad": {
+        "tr": "Sıcak kahveler",
+        "en": "Hot coffee"
+      },
+      "urunler": [
+        {
+          "ad": {
+            "tr": "Türk kahvesi",
+            "en": "Turkish coffee"
+          },
+          "aciklama": {
+            "tr": "Lokum ve bir bardak suyla.",
+            "en": "Served with Turkish delight and water."
+          },
+          "fiyat": 85,
+          "gorsel": "turk-kahvesi-cezve"
+        },
+        {
+          "ad": "Espresso",
+          "secenekler": [
+            {
+              "ad": {
+                "tr": "Tek",
+                "en": "Single"
+              },
+              "fiyat": 80
+            },
+            {
+              "ad": {
+                "tr": "Duble",
+                "en": "Double"
+              },
+              "fiyat": 100
+            }
+          ],
+          "gorsel": "espresso"
+        },
+        {
+          "ad": "Latte",
+          "aciklama": {
+            "tr": "Yulaf ya da badem sütüyle de yapılır.",
+            "en": "Also available with oat or almond milk."
+          },
+          "secenekler": [
+            {
+              "ad": {
+                "tr": "Küçük",
+                "en": "Small"
+              },
+              "fiyat": 115
+            },
+            {
+              "ad": {
+                "tr": "Büyük",
+                "en": "Large"
+              },
+              "fiyat": 135
+            }
+          ],
+          "gorsel": "latte"
+        },
+        {
+          "ad": "Flat white",
+          "fiyat": 125,
+          "gorsel": "flat-white"
+        },
+        {
+          "ad": {
+            "tr": "Filtre kahve",
+            "en": "Filter coffee"
+          },
+          "aciklama": {
+            "tr": "Haftanın çekirdeğini kasada sorun.",
+            "en": "Ask at the counter for this week's beans."
+          },
+          "fiyat": 110,
+          "gorsel": "filtre-kahve"
+        }
+      ]
+    },
+    {
+      "id": "soguk",
+      "ad": {
+        "tr": "Soğuk içecekler",
+        "en": "Cold drinks"
+      },
+      "urunler": [
+        {
+          "ad": "Iced latte",
+          "fiyat": 135,
+          "gorsel": "iced-latte"
+        },
+        {
+          "ad": "Cold brew",
+          "aciklama": {
+            "tr": "18 saat demlenir.",
+            "en": "Steeped for 18 hours."
+          },
+          "fiyat": 130,
+          "gorsel": "cold-brew"
+        },
+        {
+          "ad": {
+            "tr": "Ev yapımı limonata",
+            "en": "Homemade lemonade"
+          },
+          "fiyat": 95,
+          "gorsel": "limonata"
+        }
+      ]
+    },
+    {
+      "id": "tatli",
+      "ad": {
+        "tr": "Tatlılar",
+        "en": "Desserts"
+      },
+      "urunler": [
+        {
+          "ad": {
+            "tr": "San Sebastian",
+            "en": "Basque cheesecake"
+          },
+          "fiyat": 175,
+          "gorsel": "san-sebastian"
+        },
+        {
+          "ad": {
+            "tr": "Havuçlu kek",
+            "en": "Carrot cake"
+          },
+          "aciklama": {
+            "tr": "Tarçınlı krem peynirli.",
+            "en": "With cinnamon cream cheese frosting."
+          },
+          "fiyat": 140,
+          "gorsel": "havuclu-kek"
+        },
+        {
+          "ad": "Cookie",
+          "fiyat": 70,
+          "gorsel": "cookie"
+        }
+      ]
+    }
+  ]
+}

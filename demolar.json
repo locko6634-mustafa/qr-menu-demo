@@ -15,6 +15,14 @@
       "bitis": "2099-12-31",
       "adres": "https://menu.mustafaayverdi.com/sofra-ocakbasi/",
       "durum": "vitrin"
+    },
+    "mavi-fincan": {
+      "ad": "Mavi Fincan",
+      "sektor": "kafe",
+      "kurulus": "2026-12-29",
+      "bitis": "2099-12-31",
+      "adres": "/mavi-fincan/",
+      "durum": "vitrin"
     }
   }
 }
